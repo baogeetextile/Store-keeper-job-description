@@ -376,6 +376,70 @@
     font-weight: 600;
   }
 
+  /* ── POLICY SECTION ── */
+  .policy-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    margin-bottom: 14px;
+    padding: 10px 16px;
+    background: var(--ink);
+    border-radius: 5px;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: .02em;
+  }
+  .policy-header-icon { display: flex; align-items: center; }
+  .policy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .policy-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--rule);
+    border-radius: 6px;
+    padding: 14px 16px;
+    transition: border-color .2s;
+  }
+  .policy-card:hover { border-top-color: var(--gold); }
+  .policy-card.urgent {
+    border-top: 3px solid var(--rust);
+    background: #fff8f6;
+  }
+  .policy-card.alert {
+    border-top: 3px solid var(--gold);
+    background: var(--accent-bg);
+  }
+  .policy-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 5px;
+  }
+  .policy-card.urgent .policy-tag { color: var(--rust); }
+  .policy-card.alert  .policy-tag { color: var(--gold); }
+  .policy-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .policy-body {
+    font-size: 11.5px;
+    color: var(--slate);
+    line-height: 1.62;
+  }
+  .policy-body strong { color: var(--ink); font-weight: 600; }
+
   /* ── PRINT ── */
   @media print {
     body { background: #fff; }
@@ -415,6 +479,9 @@
     }
     .duty-full {
       grid-column: 1;
+    }
+    .policy-grid {
+      grid-template-columns: 1fr;
     }
     .footer {
       padding: 20px 28px;
@@ -690,9 +757,62 @@
             <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           </div>
           <div class="duty-text">
-            <strong>Stock Level Maintenance & Reconciliation</strong>
+            <strong>Stock Level Maintenance &amp; Reconciliation</strong>
             <span>Continuously monitor and maintain optimum inventory levels to prevent stock-outs and overstock situations. Conduct periodic physical stock counts, reconcile physical balances against Oracle system records, and report variances to the Store In-charge / Manager.</span>
           </div>
+        </div>
+
+      </div>
+
+      <!-- OPERATIONAL POLICIES -->
+      <div class="policy-header">
+        <span class="policy-header-icon">
+          <svg viewBox="0 0 24 24" width="13" height="13" stroke="#d4a017" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        Operational Policies &amp; Standards
+      </div>
+      <div class="policy-grid">
+
+        <div class="policy-card urgent">
+          <div class="policy-tag">REAL-TIME — MANDATORY</div>
+          <div class="policy-title">GRN &amp; Store Issuance Posting</div>
+          <div class="policy-body">All GRN entries and Store Issuance postings must be completed in Oracle ERP in <strong>real time</strong>. No delay of any kind is acceptable. If any issue arises causing a delay, the staff member must <strong>immediately consult their Senior</strong> for resolution.</div>
+        </div>
+
+        <div class="policy-card urgent">
+          <div class="policy-tag">REAL-TIME — MANDATORY</div>
+          <div class="policy-title">Invoice &amp; Bill Updation in System</div>
+          <div class="policy-body">All incoming invoices and bills must be updated in Oracle on a <strong>real-time basis</strong>. Zero delay is accepted. In case of any issue causing a delay, staff must <strong>immediately escalate to the Senior</strong> without waiting.</div>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-tag">COVERAGE POLICY</div>
+          <div class="policy-title">Absence Coverage — Both Staff Members</div>
+          <div class="policy-body">If either Store Keeper is absent, the <strong>other person must fulfil all duties</strong> of the absent colleague and complete all pending work on the <strong>same date</strong>. No work of the day shall be carried forward — even if completion requires extended hours.</div>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-tag">OVERTIME POLICY</div>
+          <div class="policy-title">Overtime Allowance</div>
+          <div class="policy-body">In the event of absence coverage or workload requiring extended hours, <strong>overtime shall be allowed</strong> as per the Company's applicable overtime and compensation policy.</div>
+        </div>
+
+        <div class="policy-card duty-full">
+          <div class="policy-tag">WEIGHMENT — COMPULSORY</div>
+          <div class="policy-title">Weighment Verification of All Incoming Items</div>
+          <div class="policy-body">All incoming items <strong>must be physically weighed on the weighing scale</strong> for quantity verification — <strong>compulsory without exception</strong>. If weighment is delayed for any reason, all pending weighment and related issues must be resolved <strong>before noon on the next working date</strong>.</div>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-tag">ADDITIONAL DUTIES</div>
+          <div class="policy-title">Additional Work Assigned by Management</div>
+          <div class="policy-body">Any additional tasks assigned by Management related to store operations, inventory, or administrative support must be carried out promptly and with full responsibility.</div>
+        </div>
+
+        <div class="policy-card alert">
+          <div class="policy-tag">AUTHORITY — STRICT</div>
+          <div class="policy-title">No Old Bills / Issues Without Senior Authority</div>
+          <div class="policy-body">No old bills, backdated entries, or previously pending issues shall be entertained or processed without the <strong>explicit approval of the most senior authority available</strong>. Unauthorised processing of old bills is strictly prohibited.</div>
         </div>
 
       </div>
